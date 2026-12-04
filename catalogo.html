@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Hamburguesas | La Forja Burger </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="index.html" class="logo">🔥 La Forja Burger</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Catálogo de Hamburguesas</h1>
+      <p>Las mejores hamburguesas artesanales </p>
+      
+      <!-- Contenedor donde XSLT inyectará el catálogo -->
+      <div id="catalogo-container" aria-live="polite">
+        <p>Cargando menú desde XML...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA Abdiel Suero</p>
+  </footer>
+
+  <script>
+    async function cargarCatalogoXSLT() {
+      const contenedor = document.getElementById('catalogo-container');
+      try {
+        const [xmlRes, xslRes] = await Promise.all([
+          fetch('dato.xml'),
+          fetch('catalogo.xsl')
+        ]);
+
+        if (!xmlRes.ok || !xslRes.ok) {
+          throw new Error('No se pudieron cargar los archivos XML o XSLT.');
+        }
+
+        const xmlText = await xmlRes.text();
+        const xslText = await xslRes.text();
+
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+        const xslDoc = parser.parseFromString(xslText, 'application/xml');
+
+        const xsltProcessor = new XSLTProcessor();
+        xsltProcessor.importStylesheet(xslDoc);
+
+        const fragmento = xsltProcessor.transformToFragment(xmlDoc, document);
+        contenedor.innerHTML = '';
+        contenedor.appendChild(fragmento);
+      } catch (error) {
+        console.error(error);
+        contenedor.innerHTML = '<p>Error al procesar el catálogo XML. Asegúrate de ejecutar el sitio mediante un servidor web (como GitHub Pages o Live Server).</p>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', cargarCatalogoXSLT);
+  </script>
+</body>
+</html>

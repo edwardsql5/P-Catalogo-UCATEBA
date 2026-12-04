@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="dato.xsd">
+
+  <hamburguesa id="H01">
+    <nombre>La Forja Clásica</nombre>
+    <categoria>Clásica</categoria>
+    <ingredientes>Carne Angus 180g, queso cheddar madurado, lechuga romana, tomate fresco, cebolla morada y salsa secreta de la casa en pan brioche.</ingredientes>
+    <peso_gramos>320</peso_gramos>
+    <calorias>680</calorias>
+    <precio>9</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H02">
+    <nombre>Doble Smash </nombre>
+    <categoria>Smash</categoria>
+    <ingredientes>Doble carne aplastada con cebolla caramelizada en la plancha, doble queso americano fundido y pepinillos artesanales.</ingredientes>
+    <peso_gramos>350</peso_gramos>
+    <calorias>820</calorias>
+    <precio>11</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H03">
+    <nombre>Ahumada BBQ Bacon</nombre>
+    <categoria>Especialidad</categoria>
+    <ingredientes>Carne Angus 200g, tocineta ahumada crujiente, aros de cebolla fritos, queso gouda y salsa BBQ artesanal al bourbon.</ingredientes>
+    <peso_gramos>390</peso_gramos>
+    <calorias>940</calorias>
+    <precio>12</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H04">
+    <nombre>Trufa &amp; Portobello</nombre>
+    <categoria>Gourmet</categoria>
+    <ingredientes>Carne Angus 200g, champiñones portobello salteados, queso suizo emmental, rúcula fresca y mayonesa de trufa negra.</ingredientes>
+    <peso_gramos>360</peso_gramos>
+    <calorias>790</calorias>
+    <precio>13</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H05">
+    <nombre>Inferno Jalapeño</nombre>
+    <categoria>Picante</categoria>
+    <ingredientes>Carne Angus 180g, queso pepper jack, jalapeños encurtidos, guacamole fresco y alioli de chipotle ahumado.</ingredientes>
+    <peso_gramos>340</peso_gramos>
+    <calorias>760</calorias>
+    <precio>11</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H06">
+    <nombre>Crispy Chicken Honey</nombre>
+    <categoria>Pollo</categoria>
+    <ingredientes>Pechuga de pollo marinada en buttermilk y frita extra crujiente, ensalada coleslaw, pepinillos y miel picante.</ingredientes>
+    <peso_gramos>330</peso_gramos>
+    <calorias>740</calorias>
+    <precio>10</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H07">
+    <nombre>Verde Bosque</nombre>
+    <categoria>Vegetariana</categoria>
+    <ingredientes>Medallón artesanal de garbanzos, quinoa y remolacha, aguacate en láminas, brotes tiernos y hummus de pimientos asados.</ingredientes>
+    <peso_gramos>310</peso_gramos>
+    <calorias>560</calorias>
+    <precio>10</precio>
+  </hamburguesa>
+
+  <hamburguesa id="H08">
+    <nombre>Triple Titán</nombre>
+    <categoria>Especialidad</categoria>
+    <ingredientes>Tres carnes smash de 110g cada una, triple queso cheddar, doble tocineta, huevo frito y salsa ahumada.</ingredientes>
+    <peso_gramos>520</peso_gramos>
+    <calorias>1250</calorias>
+    <precio>15</precio>
+  </hamburguesa>
+
+</catalogo>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y Pedidos | La Forja Burger </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="index.html" class="logo">🔥 La Forja Burger</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1 style="text-align: center;">Contáctanos o Reserva tu Mesa</h1>
+      <p style="text-align: center;">¿Tienes un evento privado o quieres hacer un pedido especial? Escríbenos.</p>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" placeholder="Ej. Carlos Méndez">
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico *</label>
+          <input type="email" id="correo" name="correo" required placeholder="carlos@ejemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono (10 dígitos) *</label>
+          <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" placeholder="8095551234">
+        </div>
+
+        <div class="form-group">
+          <label for="motivo">Motivo de contacto *</label>
+          <select id="motivo" name="motivo" required>
+            <option value="">Selecciona una opción...</option>
+            <option value="reserva">Reserva de mesa</option>
+            <option value="catering">Evento / Catering</option>
+            <option value="sugerencia">Sugerencia o comentario</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required minlength="10" placeholder="Cuéntanos los detalles..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+        <div id="formStatus" class="form-status" role="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto Final — Diseño de Páginas y Aplicaciones Web I | UCATEBA Abdiel Suero</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusBox = document.getElementById('formStatus');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const nombre = document.getElementById('nombre').value.trim();
+      statusBox.textContent = `¡Gracias, ${nombre}! Hemos recibido tu mensaje y te responderemos a la brevedad.`;
+      statusBox.className = 'form-status success';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
